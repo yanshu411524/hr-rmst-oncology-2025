@@ -70,13 +70,13 @@ boxes = {
           SIDE_FILL, SIDE_EDGE),
     "G": (MX, 3.60, MW, 1.00, "Eligible trials\nn = 194\n(Main 152; Calibration 42)",
           INCLUDED_FILL, INCLUDED_EDGE),
-    "H": (SX, 3.40, SW, 1.20, "Excluded after\nreconstruction\nn = 36\n"
+    "H": (SX, 3.40, SW, 1.20, "Excluded after reconstruction\nn = 36\n"
                                 "Main 21; Calibration 15",
           SIDE_FILL, SIDE_EDGE),
     "I": (MX, 1.90, MW, 1.00, "Trials with adjudicated reconstruction\nn = 158\n"
                                 "(Main 131; Calibration 27)",
           INCLUDED_FILL, INCLUDED_EDGE),
-    "J": (SX, 1.90, SW, 1.00, "Calibration trials without\nvariance (n = 2)",
+    "J": (SX, 1.90, SW, 1.00, "Calibration trials without variance\n(n = 2)",
           SIDE_FILL, SIDE_EDGE),
     "K": (MX, 0.35, MW, 1.20, "Analyzed: n = 156\n"
                                 "Main-window primary analysis: n = 131\n"

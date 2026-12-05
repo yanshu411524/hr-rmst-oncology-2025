@@ -96,16 +96,16 @@ add_table(
     "Table 2. Nonproportional hazards, disagreement on significance, and direction reversal",
     ["Subgroup", "Nonproportional hazards, n/N (%)", "Significance disagreement, n/N (%)", "Direction reversal, n/N (%)"],
     [
-        ["Overall (main window)", "30/131 (22.9)", "—", "—"],
-        ["  2015–2020", "13/70 (18.6)", "—", "—"],
-        ["  2021–2025", "17/61 (27.9)", "—", "—"],
+        ["Overall (main window)", "30/131 (22.9)", "8/131 (6.1)", "3/131 (2.3)"],
+        ["  2015–2020", "13/70 (18.6)", "6/70 (8.6)", "3/70 (4.3)"],
+        ["  2021–2025", "17/61 (27.9)", "2/61 (3.3)", "0/61 (0.0)"],
         ["GROUP:Calibration (separate)", "", "", ""],
-        ["  2014 calibration", "6/25 (24.0)", "—", "—"],
+        ["  2014 calibration", "6/25 (24.0)", "1/25 (4.0)", "1/25 (4.0)"],
         ["GROUP:Treatment class (main window)", "", "", ""],
         ["  Immunotherapy", "13/23 (56.5)", "—", "—"],
         ["  Non-immunotherapy", "17/108 (15.7)", "—", "—"],
     ],
-    "NPH, nonproportional hazards (Grambsch–Therneau P < .10), assessed on the final adopted reconstruction. Significance disagreement and direction reversal are reported in the Supplementary (recomputed on the final adopted reconstruction). The 2014 calibration cohort is reported separately. IO vs non-IO NPH: odds ratio 6.96, Fisher P = 0.00011."
+    "NPH, nonproportional hazards (Grambsch–Therneau P < .10), assessed on the final adopted reconstruction. Significance disagreement: the reconstructed HR and the RMST ratio disagree on statistical significance (one 95% CI excludes the null and the other does not). Direction reversal: the two measures fall on opposite sides of the null. Both were computed on the final adopted reconstruction. The 2014 calibration cohort is reported separately. IO vs non-IO NPH: odds ratio 6.96, Fisher P = 0.00011."
 )
 
 out = os.path.join(OUT, "Table 1 and 2.docx")

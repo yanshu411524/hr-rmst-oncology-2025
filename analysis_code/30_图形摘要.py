@@ -40,7 +40,7 @@ nonos = get("Primary (131)", "Non-overall survival")
 calib = get("Calibration (2014 H2)", "Overall")
 
 fig = plt.figure(figsize=(13.0, 5.2), dpi=300)
-outer = fig.add_gridspec(1, 3, width_ratios=[1.0, 1.55, 1.2], wspace=0.10,
+outer = fig.add_gridspec(1, 3, width_ratios=[0.95, 1.7, 1.1], wspace=0.10,
                          left=0.015, right=0.985, top=0.79, bottom=0.06)
 
 # ============ 左栏：研究设计 ============
@@ -63,7 +63,7 @@ for head, sub in steps:
     y -= 0.175
 
 # ============ 中栏：核心森林图（文本轴 + 图轴） ============
-gsM = outer[0, 1].subgridspec(1, 2, width_ratios=[1.15, 1.35], wspace=0.03)
+gsM = outer[0, 1].subgridspec(1, 2, width_ratios=[1.55, 0.95], wspace=0.03)
 axT = fig.add_subplot(gsM[0, 0])
 axF = fig.add_subplot(gsM[0, 1])
 rows = [
@@ -75,14 +75,14 @@ rows = [
 ys = [3.0, 2.0, 1.0, 0.0]
 axT.set_xlim(0, 1); axT.set_ylim(-0.6, 3.6); axT.axis("off")
 axF.set_ylim(-0.6, 3.6); axF.set_xlim(0.96, 1.24)
-axT.text(0.0, 3.32, "Subgroup", fontsize=11, fontweight="bold", va="center")
-axT.text(0.98, 3.32, "Ratio (95% CI)", fontsize=11, fontweight="bold", va="center", ha="right")
+axT.text(0.0, 3.32, "Subgroup", fontsize=10, fontweight="bold", va="center")
+axT.text(0.98, 3.32, "Ratio (95% CI)", fontsize=10, fontweight="bold", va="center", ha="right")
 for (label, r, is_overall, is_nonos), y in zip(rows, ys):
     est, lo, hi = f(r["est"]), f(r["lo"]), f(r["hi"])
     color = RED if is_nonos else (BLUE if is_overall else GREY)
-    axT.text(0.0, y, label, fontsize=11.5, va="center",
+    axT.text(0.0, y, label, fontsize=10, va="center",
              fontweight="bold" if is_overall else "normal", color=INK)
-    axT.text(0.98, y, f"{est:.2f} ({lo:.2f}\u2013{hi:.2f})", fontsize=10.2,
+    axT.text(0.98, y, f"{est:.2f} ({lo:.2f}\u2013{hi:.2f})", fontsize=9.3,
              va="center", ha="right", color=INK)
     axF.plot([lo, hi], [y, y], color=color, linewidth=2.8, zorder=3)
     axF.plot(est, y, marker="D" if is_overall else "s", markersize=8.5,

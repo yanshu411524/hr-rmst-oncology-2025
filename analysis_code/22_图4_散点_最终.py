@@ -56,7 +56,7 @@ ax.tick_params(which="major", labelsize=8.2)
 ax.set_xlabel("Hazard ratio (oriented so >1 favours experimental)", fontsize=9)
 ax.set_ylabel("RMST ratio (>1 favours experimental)", fontsize=9)
 ax.legend(loc="upper left", frameon=False, fontsize=8.0, handletextpad=0.5)
-ax.text(0.97, 0.03, "Above dashed line:\nHR further from null\nthan RMST ratio",
+ax.text(0.97, 0.03, "Above dashed line: HR further\nfrom null than RMST ratio",
         transform=ax.transAxes, ha="right", va="bottom", fontsize=7.8, color="#333333")
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)

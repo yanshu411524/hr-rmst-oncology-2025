@@ -56,7 +56,7 @@ para(doc, "Kui Yao, MD — Department of Gynecology and Obstetrics, West China S
 para(doc, "Liping Chen, MD — Division of Biliary Surgery, Department of General Surgery, West China Hospital, Sichuan University, Chengdu 610041, Sichuan, China. ORCID: 0009-0001-0310-285X")
 para(doc, "Corresponding author: Lei Feng, MD. Division of Biliary Surgery, Department of General Surgery, West China Hospital, Sichuan University, No. 37 Guoxue Alley, Chengdu 610041, Sichuan, China. Email: fenglei@wchscu.cn. Tel: +86-18780240137.")
 para(doc, "Running title: Hazard ratio versus restricted mean survival time in oncology trials")
-para(doc, "Word count: main text 2,996 words; abstract 226 words. Figures: 5. Tables: 2. References: 16.")
+para(doc, "Word count: main text 2,991 words; abstract 226 words. Figures: 5. Tables: 2. References: 16.")
 para(doc, "Keywords: hazard ratio; restricted mean survival time; meta-epidemiology; oncology; randomised controlled trials; immunotherapy")
 para(doc, "Pre-registration: Open Science Framework, https://osf.io/8vsqn/")
 para(doc, "Funding: none. Competing interests: none declared. Data availability: the trial-level dataset, search strings, and analysis code are available at GitHub (https://github.com/yanshu411524/hr-rmst-oncology-2025); the study protocol is publicly available at OSF (https://osf.io/8vsqn/).")
