@@ -16,7 +16,7 @@ from matplotlib.ticker import FixedLocator, FixedFormatter, NullFormatter
 plt.rcParams.update({"font.family": "Times New Roman", "font.size": 9})
 
 HERE = "/Volumes/My PSSD/肿瘤RCT的HR与RMST_顶刊更新"
-OUT = os.path.join(HERE, "06_写作", "Journal of Clinical Epidemiology", "figures_revised")
+OUT = os.path.join(HERE, "Journal of Clinical Epidemiology", "figures")
 os.makedirs(OUT, exist_ok=True)
 
 def f(v):
@@ -26,17 +26,20 @@ def f(v):
         return None
 
 # ---------------- Panel A 数据 ----------------
-rows = list(csv.DictReader(open(os.path.join(HERE, "05_重分析", "主表_汇总.csv"),
+# 8 项方法学例外（分层 vs 不分层），已由完整裁决确认
+EXCEPTIONS = {"32343890", "41037766", "36522207", "34133211",
+              "27932229", "26874885", "25273343", "25349302"}
+rows = list(csv.DictReader(open(os.path.join(HERE, "05_重分析", "最终锁定数据集.csv"),
                                 encoding="utf-8-sig")))
 pts = {"pass": [], "exception": [], "redraw": []}
 for r in rows:
-    pub, rec = f(r["pub_hr"]), f(r["recon_hr"])
+    pub, rec = f(r["pub_hr"]), f(r["最终采用HR"])
     if pub is None or rec is None or pub <= 0 or rec <= 0:
         continue
     rel = abs(rec - pub) / pub
     if rel <= 0.05:
         pts["pass"].append((pub, rec))
-    elif "例外" in (r.get("adjudication") or ""):
+    elif r["pmid"] in EXCEPTIONS:
         pts["exception"].append((pub, rec))
     else:
         pts["redraw"].append((pub, rec))
@@ -149,7 +152,7 @@ fig.text(0.54, 0.015,
          ha="left", va="bottom", fontsize=7.4, style="italic", color="#555555")
 
 fig.subplots_adjust(left=0.08, right=0.985, top=0.90, bottom=0.16)
-fig.savefig(os.path.join(OUT, "Figure5_calibration_revised.pdf"), bbox_inches="tight")
-fig.savefig(os.path.join(OUT, "Figure5_calibration_revised.png"), dpi=300, bbox_inches="tight")
+fig.savefig(os.path.join(OUT, "Figure 5.pdf"), bbox_inches="tight")
+fig.savefig(os.path.join(OUT, "Figure 5.png"), dpi=300, bbox_inches="tight")
 plt.close(fig)
 print("saved", OUT)

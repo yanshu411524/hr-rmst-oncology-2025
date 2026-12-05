@@ -12,11 +12,11 @@ from matplotlib.ticker import FixedLocator, FixedFormatter
 
 plt.rcParams.update({"font.family": "Times New Roman", "font.size": 8.5})
 HERE = "/Volumes/My PSSD/肿瘤RCT的HR与RMST_顶刊更新"
-OUT = os.path.join(HERE, "06_写作", "Journal of Clinical Epidemiology", "figures_revised")
+OUT = os.path.join(HERE, "Journal of Clinical Epidemiology", "figures")
 os.makedirs(OUT, exist_ok=True)
 
 # 从结果文件取数
-res = list(csv.DictReader(open(os.path.join(HERE, "05_重分析", "结果_最终.csv"), encoding="utf-8")))
+res = list(csv.DictReader(open(os.path.join(HERE, "05_重分析", "结果_131权威.csv"), encoding="utf-8-sig")))
 def get(analysis, subgroup):
     for r in res:
         if r["analysis"] == analysis and r["subgroup"] == subgroup:
@@ -28,23 +28,23 @@ def f(v):
     except Exception: return None
 
 rows = [
-    ("overall", "Overall (124 strict)", get("Primary (124 strict)", "Overall"), True, False),
+    ("overall", "Overall (main window)", get("Primary (131)", "Overall"), True, False),
     ("header", "By period", None, False, False),
-    ("row", "  2015–2020", get("Primary (124 strict)", "2015-2020"), False, False),
-    ("row", "  2021–2025", get("Primary (124 strict)", "2021-2025"), False, False),
+    ("row", "  2015–2020", get("Primary (131)", "2015-2020"), False, False),
+    ("row", "  2021–2025", get("Primary (131)", "2021-2025"), False, False),
     ("header", "By outcome", None, False, False),
-    ("row", "  Overall survival", get("Primary (124 strict)", "Overall survival"), False, False),
-    ("row", "  Non–overall survival", get("Primary (124 strict)", "Non-overall survival"), False, False),
+    ("row", "  Overall survival", get("Primary (131)", "Overall survival"), False, False),
+    ("row", "  Non–overall survival", get("Primary (131)", "Non-overall survival"), False, False),
     ("header", "By treatment class", None, False, False),
-    ("row", "  Immunotherapy", get("Primary (124 strict)", "Immunotherapy"), False, False),
-    ("row", "  Non-immunotherapy", get("Primary (124 strict)", "Non-immunotherapy"), False, False),
+    ("row", "  Immunotherapy", get("Primary (131)", "Immunotherapy"), False, False),
+    ("row", "  Non-immunotherapy", get("Primary (131)", "Non-immunotherapy"), False, False),
     ("header", "Calibration (separate)", None, False, False),
     ("row", "  2014 calibration", get("Calibration (2014 H2)", "Overall"), False, True),
 ]
 # P 值（交互）
-p_period = f(get("Interaction (124)", "Period (2015-2020 vs 2021-2025)")["p"])
-p_os = f(get("Interaction (124)", "OS vs non-OS")["p"])
-p_io = f(get("Interaction (124)", "IO vs non-IO")["p"])
+p_period = f(get("Interaction (131)", "Period")["p"])
+p_os = f(get("Interaction (131)", "OS vs non-OS")["p"])
+p_io = f(get("Interaction (131)", "IO vs non-IO")["p"])
 pmap = {"2015–2020": p_period, "Overall survival": p_os, "Immunotherapy": p_io}
 
 ys = [8.4, 7.7, 7.0, 6.3, 5.6, 4.9, 4.2, 3.5, 2.8, 2.1, 1.4, 0.7]
@@ -108,7 +108,7 @@ fig.text(0.06, 0.015,
          ha="left", va="bottom", fontsize=7.2, style="italic", color="#555555")
 
 fig.subplots_adjust(left=0.07, right=0.985, top=0.93, bottom=0.14)
-fig.savefig(os.path.join(OUT, "Figure2_forest_revised.pdf"), bbox_inches="tight")
-fig.savefig(os.path.join(OUT, "Figure2_forest_revised.png"), dpi=300, bbox_inches="tight")
+fig.savefig(os.path.join(OUT, "Figure 2.pdf"), bbox_inches="tight")
+fig.savefig(os.path.join(OUT, "Figure 2.png"), dpi=300, bbox_inches="tight")
 plt.close(fig)
 print("saved Figure2")

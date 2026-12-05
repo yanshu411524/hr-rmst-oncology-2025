@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # 22_图4_散点_最终.py —— Figure 4：主窗口 131 的 HR vs RMST ratio
-# 只用主窗口（不含 2014 校准、不含 2 篇无方差）；OS 53 / 非 OS 78
-# 输出：06_写作/Journal of Clinical Epidemiology/figures_revised/Figure4_HR_vs_RMST_revised.{png,pdf}
+# 只用主窗口 131（不含 2014 校准）；OS 53 / 非 OS 78
+# 输出：Journal of Clinical Epidemiology/figures/Figure 4.{png,pdf}
 
 import csv
 import os
@@ -13,22 +13,24 @@ from matplotlib.ticker import FixedLocator, FixedFormatter, NullFormatter
 
 plt.rcParams.update({"font.family": "Times New Roman", "font.size": 9})
 HERE = "/Volumes/My PSSD/肿瘤RCT的HR与RMST_顶刊更新"
-OUT = os.path.join(HERE, "06_写作", "Journal of Clinical Epidemiology", "figures_revised")
+OUT = os.path.join(HERE, "Journal of Clinical Epidemiology", "figures")
 os.makedirs(OUT, exist_ok=True)
 
 def f(v):
     try: return float(v)
     except Exception: return None
 
-rows = list(csv.DictReader(open(os.path.join(HERE, "05_重分析", "主表_汇总.csv"), encoding="utf-8-sig")))
-boot = list(csv.DictReader(open(os.path.join(HERE, "05_重分析", "bootstrap_方差.csv"), encoding="utf-8")))
-vi = {r["pmid"]: f(r["vi"]) for r in boot}
+rows = list(csv.DictReader(open(os.path.join(HERE, "05_重分析", "最终锁定数据集.csv"), encoding="utf-8-sig")))
 os_pts, nonos_pts = [], []
-exc = {"34133211","36522207","26874885","41037766","32343890","33189178","27932229"}
 for r in rows:
-    if r["period"] == "2014校准" or r["pmid"] in exc: continue
-    if vi.get(r["pmid"]) is None or vi[r["pmid"]] <= 0: continue
-    x, y = f(r["hr_fav"]), f(r["rmst_ratio"])
+    # 只用主窗口（124_primary + 131_sensitivity），排除校准
+    if r["最终analysis_set"] not in ("124_primary", "131_sensitivity"): continue
+    hr = f(r["最终采用HR"])
+    rmst = f(r["最终RMST比"])
+    if hr is None or rmst is None or hr <= 0 or rmst <= 0: continue
+    # hr_fav：>1 表示实验臂有利（HR<1 取倒数）
+    x = 1.0 / hr
+    y = rmst
     if x is None or y is None or x <= 0 or y <= 0: continue
     (os_pts if r["outcome"] == "OS" else nonos_pts).append((x, y))
 
@@ -60,7 +62,7 @@ ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
 fig.tight_layout()
-fig.savefig(os.path.join(OUT, "Figure4_HR_vs_RMST_revised.pdf"), bbox_inches="tight")
-fig.savefig(os.path.join(OUT, "Figure4_HR_vs_RMST_revised.png"), dpi=300, bbox_inches="tight")
+fig.savefig(os.path.join(OUT, "Figure 4.pdf"), bbox_inches="tight")
+fig.savefig(os.path.join(OUT, "Figure 4.png"), dpi=300, bbox_inches="tight")
 plt.close(fig)
 print("saved Figure4", len(os_pts), len(nonos_pts))

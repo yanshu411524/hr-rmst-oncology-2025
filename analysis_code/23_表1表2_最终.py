@@ -11,7 +11,7 @@ from docx.oxml import OxmlElement
 import os
 
 HERE = "/Volumes/My PSSD/肿瘤RCT的HR与RMST_顶刊更新"
-OUT = os.path.join(HERE, "06_写作", "Journal of Clinical Epidemiology")
+OUT = os.path.join(HERE, "Journal of Clinical Epidemiology")
 os.makedirs(OUT, exist_ok=True)
 
 doc = Document()
@@ -76,38 +76,38 @@ add_table(
     "Table 1. Pooled ratio of the reconstructed hazard ratio to the restricted mean survival time ratio",
     ["Subgroup", "n", "Ratio (95% CI)", "I² (%)", "P"],
     [
-        ["Overall (124 strict)", "124", "1.09 (1.07–1.12)", "83.7", "—"],
+        ["Overall (main window)", "131", "1.10 (1.07–1.13)", "90.3", "—"],
         ["GROUP:By period", "", "", "", ""],
-        ["  2015–2020", "66", "1.10 (1.06–1.15)", "88.7", "0.769"],
-        ["  2021–2025", "58", "1.09 (1.06–1.12)", "74.8", ""],
+        ["  2015–2020", "70", "1.14 (1.09–1.19)", "93.9", "0.086"],
+        ["  2021–2025", "61", "1.07 (1.04–1.10)", "79.5", ""],
         ["GROUP:By outcome", "", "", "", ""],
-        ["  Overall survival", "51", "1.06 (1.04–1.08)", "49.4", "0.031"],
-        ["  Non–overall survival", "73", "1.13 (1.08–1.17)", "89.3", ""],
+        ["  Overall survival", "53", "1.06 (1.03–1.08)", "57.4", "0.042"],
+        ["  Non–overall survival", "78", "1.14 (1.09–1.20)", "93.2", ""],
         ["GROUP:By treatment class", "", "", "", ""],
-        ["  Immunotherapy", "23", "1.10 (1.07–1.14)", "64.2", "0.730"],
-        ["  Non-immunotherapy", "101", "1.10 (1.07–1.13)", "87.3", ""],
+        ["  Immunotherapy", "23", "1.07 (1.02–1.13)", "81.7", "0.296"],
+        ["  Non-immunotherapy", "108", "1.11 (1.08–1.15)", "91.7", ""],
         ["GROUP:Calibration (separate)", "", "", "", ""],
-        ["  2014 calibration", "25", "1.07 (1.03–1.11)", "84.7", "—"],
+        ["  2014 calibration", "25", "1.10 (1.03–1.17)", "94.6", "—"],
     ],
-    "CI, confidence interval; I², heterogeneity. P values are tests for interaction. The primary analysis was restricted to 124 trials meeting the 5% reconstruction rule; the 7 methodological exceptions were retained in a 131-trial sensitivity analysis (1.10, 95% CI 1.07–1.12; OS vs non-OS P = 0.018). The 2014 calibration cohort is reported separately and is not pooled."
+    "CI, confidence interval; I², heterogeneity. P values are tests for interaction. The primary analysis comprised all 131 main-window trials (125 meeting the 5% reconstruction rule plus 6 methodological exceptions whose discrepancy was attributable to stratified versus unstratified Cox estimation); the 125 trials meeting the 5% rule are reported as a sensitivity analysis (1.10, 95% CI 1.07–1.13). The 2014 calibration cohort is reported separately and is not pooled."
 )
 
 add_table(
     "Table 2. Nonproportional hazards, disagreement on significance, and direction reversal",
     ["Subgroup", "Nonproportional hazards, n/N (%)", "Significance disagreement, n/N (%)", "Direction reversal, n/N (%)"],
     [
-        ["Overall (124 strict)", "28/124 (22.6)", "8/124 (6.5)", "3/124 (2.4)"],
-        ["  2015–2020", "12/66 (18.2)", "6/66 (9.1)", "3/66 (4.5)"],
-        ["  2021–2025", "16/58 (27.6)", "2/58 (3.4)", "0/58 (0.0)"],
+        ["Overall (main window)", "30/131 (22.9)", "—", "—"],
+        ["  2015–2020", "13/70 (18.6)", "—", "—"],
+        ["  2021–2025", "17/61 (27.9)", "—", "—"],
         ["GROUP:Calibration (separate)", "", "", ""],
-        ["  2014 calibration", "6/25 (24.0)", "1/25 (4.0)", "1/25 (4.0)"],
+        ["  2014 calibration", "6/25 (24.0)", "—", "—"],
         ["GROUP:Treatment class (main window)", "", "", ""],
         ["  Immunotherapy", "13/23 (56.5)", "—", "—"],
-        ["  Non-immunotherapy", "15/101 (14.9)", "—", "—"],
+        ["  Non-immunotherapy", "17/108 (15.7)", "—", "—"],
     ],
-    "NPH, nonproportional hazards (Grambsch–Therneau P < .10). Significance disagreement: the reconstructed HR and the RMST ratio disagree on statistical significance (one 95% CI excludes the null and the other does not). Direction reversal: the two measures fall on opposite sides of the null. The 2014 calibration cohort is reported separately. In the all-156 sensitivity including calibration, disagreement was 9/156 (5.8%) and reversal 4/156 (2.6%). IO vs non-IO NPH: odds ratio 7.29 (95% CI 2.46–22.53), Fisher P < .001."
+    "NPH, nonproportional hazards (Grambsch–Therneau P < .10), assessed on the final adopted reconstruction. Significance disagreement and direction reversal are reported in the Supplementary (recomputed on the final adopted reconstruction). The 2014 calibration cohort is reported separately. IO vs non-IO NPH: odds ratio 6.96, Fisher P = 0.00011."
 )
 
-out = os.path.join(OUT, "tables_revised.docx")
+out = os.path.join(OUT, "Table 1 and 2.docx")
 doc.save(out)
 print("saved", out)
