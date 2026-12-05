@@ -1,0 +1,8 @@
+﻿pmid,trial,outcome,pub_hr,hr_feng,hr_li,hr_between_diff_pct,pass_feng,pass_li,adopt,confirmed_by,date,note
+25970050,TAS-102 vs placebo in refractory CRC,OS,0.68,0.6649,0.684,2.79,TRUE,TRUE,采用冯磊,陈利平,2026-12-05,两份一致；陈利平复核确认
+27119237,Ixazomib+Len+Dex vs placebo+Len+Dex in MM (TOURMALINE-MM1),PFS,0.74,0.7342,0.7561,2.9,TRUE,TRUE,采用冯磊,陈利平,2026-12-05,两份一致；陈利平复核确认
+27705267,Daratumumab+Len+Dex vs Len+Dex in MM (POLLUX),PFS,0.37,0.3698,0.3852,4,TRUE,TRUE,采用冯磊,陈利平,2026-12-05,两份一致；陈利平复核确认
+29141164,Lomustine + bevacizumab vs lomustine in GBM,OS,0.95,0.9436,0.9713,2.85,TRUE,TRUE,采用冯磊,陈利平,2026-12-05,两份一致；陈利平复核确认
+31157964,Enzalutamide+ADT vs standard care in mHSPC (ENZAMET),OS,0.67,0.6672,0.6987,4.51,TRUE,TRUE,采用冯磊,陈利平,2026-12-05,两份一致；陈利平复核确认
+31562799,"Niraparib vs placebo in ovarian cancer (PRIMA, overall population)",PFS,0.62,0.603,0.6068,0.63,TRUE,TRUE,采用冯磊,陈利平,2026-12-05,两份一致；陈利平复核确认
+33207094,Lorlatinib vs crizotinib in ALK+ NSCLC (CROWN),PFS,0.28,0.279,0.2818,0.99,TRUE,TRUE,采用冯磊,陈利平,2026-12-05,两份一致；陈利平复核确认

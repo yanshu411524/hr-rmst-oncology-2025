@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this dataset or code, please cite the manuscript."
+title: "Hazard ratios remain more optimistic than restricted mean survival time ratios in oncology randomised trials, 2015–2025: a meta-epidemiological study of 124 trials"
+authors:
+  - family-names: Feng
+    given-names: Lei
+    orcid: "https://orcid.org/0009-0005-0259-5807"
+  - family-names: Li
+    given-names: Bei
+    orcid: "https://orcid.org/0009-0004-7114-2994"
+  - family-names: Yao
+    given-names: Kui
+    orcid: "https://orcid.org/0009-0008-3819-3633"
+  - family-names: Chen
+    given-names: Liping
+    orcid: "https://orcid.org/0009-0001-0310-285X"
+version: "1.0.0"
+date-released: "2026-12-05"
+repository-code: "https://github.com/[username]/[repo]"
+license: "MIT"

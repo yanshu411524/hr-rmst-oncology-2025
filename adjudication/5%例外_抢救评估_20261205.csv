@@ -1,0 +1,9 @@
+﻿pmid,trial,outcome,pub_hr,recon_old,final_hr,diff,status,reason,action
+29856685,iNNOVATE ibrutinib+rituximab vs placebo+rituximab in Waldenstrom,PFS,0.20,0.2267,0.2099,4.96%,已救回,重描修正尾部误读；final_hr 0.2099 已过 5%,主表改用 final_hr 0.2099；从例外清单移除
+34133211,"PRODIGY perioperative DOS vs surgery+S-1, gastric",PFS,0.70,0.7868,0.7692,12.4%,未救回,原文分层 Cox；两份重建差 2.24%，3 年 PFS 60.2/66.1 vs 60.2/66.3 吻合；非分层 HR 偏高,需分层因素/亚组 HR 或 IPD；1–2 天；不保证 <5%
+36522207,Ewing sarcoma two chemotherapy regimens,EFS,0.71,0.7952,0.7952,12.0%,未救回,贝叶斯设计（95% CrI）；曲线以年计、5 年尾部稀疏；两份重建差 1.34%,需复现贝叶斯 PH 模型/先验；1–2 天；不保证 <5%
+26874885,Eribulin vs dacarbazine in advanced lipo/leiomyosarcoma,OS,0.77,0.8462,0.8421,9.4–9.9%,未救回,原文分层 Cox（Methods 明示）；两份重建差 0.48%；中位 13.5/11.5 与重建 13.55/11.54 一致,需分层因素/亚组 HR 或 IPD；1–2 天；不保证 <5%
+41037766,Mosunetuzumab-polatuzumab vs R-GemOx in DLBCL,PFS,0.41,0.4456,0.4456,8.7–9.6%,未救回,R-GemOx 臂仅 70 例、27 月 at-risk 0；尾部截断使 Cox 偏高；两份重建差 0.82%,试共同时间窗/at-risk 约束 Cox；1 天；可能 <5% 但估计量改变
+32343890,PROfound olaparib vs control in mCRPC cohort A,PFS,0.34,0.3689,0.3689,8.3–8.5%,未救回,原文分层 log-rank/Cox；两份重建差 0.22%；中位 7.41/3.51 vs 7.4/3.6,需分层因素/亚组 HR 或 IPD；1–2 天；不保证 <5%
+33189178,BOSTON selinexor+bortezomib+dex vs bortezomib+dex in MM,PFS,0.70,0.6550,0.6596,5.8–6.4%,接近,原文分层 Cox；两份重建差 0.70%；中位 13.93/9.46 与重建 13.37/9.65 一致,最接近；亚组 HR/分层权重可能救回；1–2 天；值得试
+27932229,RESORCE regorafenib vs placebo in HCC,OS,0.63,0.6692,0.6662,5.7–6.2%,接近,原文按随机分层因素校正的分层 Cox；两份重建差 0.45%；中位 10.85/7.97 与 10.6/7.8 吻合；18/24/30 月截尾 0.658–0.664,最接近；亚组 HR/分层权重或 18 月截尾可能 <5%；1–2 天；注意估计量
