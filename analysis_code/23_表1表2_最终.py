@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# 23_表1表2_最终.py —— Table 1/2（131 主窗口 + 校准 25 单独）
-# 输出：06_写作/Journal of Clinical Epidemiology/tables_revised.docx
+# 23_表1表2_最终.py —— Table 1 / Table 2（131 主窗口 + 校准 25 单独），分别输出
+# 输出：Journal of Clinical Epidemiology/Table 1.docx、Table 2.docx
 
 from docx import Document
 from docx.shared import Pt, Cm
@@ -14,17 +14,20 @@ HERE = "/Volumes/My PSSD/肿瘤RCT的HR与RMST_顶刊更新"
 OUT = os.path.join(HERE, "Journal of Clinical Epidemiology")
 os.makedirs(OUT, exist_ok=True)
 
-doc = Document()
-normal = doc.styles["Normal"]
-normal.font.name = "Times New Roman"
-normal.font.size = Pt(10.5)
-normal.element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
-normal.paragraph_format.line_spacing = 1.5
-normal.paragraph_format.space_after = Pt(0)
 
-for s in doc.sections:
-    s.top_margin = Cm(2); s.bottom_margin = Cm(2)
-    s.left_margin = Cm(2); s.right_margin = Cm(2)
+def new_doc():
+    doc = Document()
+    normal = doc.styles["Normal"]
+    normal.font.name = "Times New Roman"
+    normal.font.size = Pt(10.5)
+    normal.element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
+    normal.paragraph_format.line_spacing = 1.5
+    normal.paragraph_format.space_after = Pt(0)
+    for s in doc.sections:
+        s.top_margin = Cm(2); s.bottom_margin = Cm(2)
+        s.left_margin = Cm(2); s.right_margin = Cm(2)
+    return doc
+
 
 def set_border(cell, top=False, bottom=False):
     tcPr = cell._tc.get_or_add_tcPr()
@@ -40,6 +43,7 @@ def set_border(cell, top=False, bottom=False):
         borders.append(el)
     tcPr.append(borders)
 
+
 def cell_text(cell, text, bold=False, italic=False, align="center"):
     cell.text = ""
     p = cell.paragraphs[0]
@@ -49,7 +53,8 @@ def cell_text(cell, text, bold=False, italic=False, align="center"):
     run.font.name = "Times New Roman"; run.font.size = Pt(10.5)
     cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
 
-def add_table(title, header, rows, note):
+
+def add_table(doc, title, header, rows, note):
     p = doc.add_paragraph()
     r = p.add_run(title); r.bold = True
     r.font.name = "Times New Roman"; r.font.size = Pt(10.5)
@@ -70,9 +75,12 @@ def add_table(title, header, rows, note):
     p = doc.add_paragraph()
     r = p.add_run(note); r.italic = True
     r.font.name = "Times New Roman"; r.font.size = Pt(8.5)
-    doc.add_paragraph()
 
+
+# ---------------- Table 1 ----------------
+doc1 = new_doc()
 add_table(
+    doc1,
     "Table 1. Pooled ratio of the reconstructed hazard ratio to the restricted mean survival time ratio",
     ["Subgroup", "n", "Ratio (95% CI)", "I² (%)", "P"],
     [
@@ -91,8 +99,14 @@ add_table(
     ],
     "CI, confidence interval; I², heterogeneity. P values are tests for interaction; the period comparison was prespecified and the outcome and treatment-class comparisons are exploratory. The primary analysis comprised all 131 main-window trials (125 meeting the 5% reconstruction rule plus 6 methodological exceptions whose discrepancy was attributable to stratified versus unstratified Cox estimation); the 125 trials meeting the 5% rule are reported as a sensitivity analysis (1.09, 95% CI 1.07–1.12). 95% prediction interval for the overall estimate: 0.91–1.32. The 2014 calibration cohort is reported separately and is not pooled."
 )
+out1 = os.path.join(OUT, "Table 1.docx")
+doc1.save(out1)
+print("saved", out1)
 
+# ---------------- Table 2 ----------------
+doc2 = new_doc()
 add_table(
+    doc2,
     "Table 2. Nonproportional hazards, disagreement on significance, and direction reversal",
     ["Subgroup", "Nonproportional hazards, n/N (%)", "Significance disagreement, n/N (%)", "Direction reversal, n/N (%)"],
     [
@@ -107,7 +121,12 @@ add_table(
     ],
     "NPH, nonproportional hazards (Grambsch–Therneau P < .10), assessed on the final adopted reconstruction. Significance disagreement: the reconstructed HR and the RMST ratio disagree on statistical significance (one 95% CI excludes the null and the other does not). Direction reversal: the two measures fall on opposite sides of the null. Both were computed on the final adopted reconstruction. The 2014 calibration cohort is reported separately. Exact (Clopper–Pearson) 95% CIs for NPH: overall 16.0–31.1%; 2015–2020 10.3–29.7%; 2021–2025 17.1–40.8%; calibration 9.4–45.1%; immunotherapy 30.6–73.2%; non-immunotherapy 10.2–25.1%. Immunotherapy vs non-immunotherapy NPH: odds ratio 5.36, Fisher P < 0.001."
 )
+out2 = os.path.join(OUT, "Table 2.docx")
+doc2.save(out2)
+print("saved", out2)
 
-out = os.path.join(OUT, "Table 1 and 2.docx")
-doc.save(out)
-print("saved", out)
+# 移除旧的合并文件（若存在）
+old = os.path.join(OUT, "Table 1 and 2.docx")
+if os.path.exists(old):
+    os.remove(old)
+    print("removed", old)

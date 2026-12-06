@@ -27,7 +27,8 @@ protocol/Protocol.pdf         registered protocol
 adjudication/                 two-reviewer agreement records; 5% exception assessment;
                               attempted rescue of 33189178/27932229
 figures/                      Figure 1–5 (PNG + PDF)
-tables/tables.docx            Table 1–2
+tables/Table 1.docx          Table 1
+  tables/Table 2.docx          Table 2
 ```
 
 ## Dataset columns
