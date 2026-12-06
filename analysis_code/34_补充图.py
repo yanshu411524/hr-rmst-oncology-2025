@@ -25,16 +25,22 @@ os.makedirs(OUT1, exist_ok=True)
 plt.rcParams.update({"font.family": FONT, "font.size": 8})
 
 # ---------------- Figure S1: sensitivity forest ----------------
+R = {(r["analysis"], r["subgroup"]): r for r in csv.DictReader(open(os.path.join(HERE, "05_重分析", "结果_131权威.csv"), encoding="utf-8-sig"))}
+def g(a, s_):
+    r = R[(a, s_)]
+    return float(r["est"]), float(r["lo"]), float(r["hi"])
+
 rows = [
-    ("Primary (131 main window)", 131, 1.1037, 1.0737, 1.1345, BLUE, "primary"),
-    ("125 with 6 exceptions excluded", 125, 1.1006, 1.0695, 1.1326, DARK, ""),
-    ("Fixed-effect (n = 131)", 131, 1.0531, 1.0449, 1.0615, GREY, ""),
-    ("OS only (n = 53)", 53, 1.0553, 1.0349, 1.0761, GREY, ""),
-    ("HR-CI variance (n = 131)", 131, 1.0928, 1.0688, 1.1172, GREY, ""),
-    ("Calibration 2014 (n = 25)", 25, 1.1012, 1.0325, 1.1745, GREEN, ""),
+    ("Primary (131 main window)", 131, *g("Primary (131)", "Overall"), BLUE, "primary"),
+    ("125 meeting the 5% rule", 125, *g("Sensitivity (131)", "125 meeting 5% rule"), DARK, ""),
+    ("Fixed-effect (n = 131)", 131, *g("Sensitivity (131)", "Fixed effect"), GREY, ""),
+    ("OS only (n = 53)", 53, *g("Sensitivity (131)", "OS only"), GREY, ""),
+    ("Proportional hazards only (n = 101)", 101, *g("Sensitivity (131)", "Proportional hazards only"), GREY, ""),
+    ("HR standard-error variance (n = 131)", 131, *g("Sensitivity (131)", "HR-CI variance"), GREY, ""),
+    ("Calibration 2014 (n = 25)", 25, *g("Calibration (2014 H2)", "Overall"), GREEN, ""),
 ]
 
-fig, ax = plt.subplots(figsize=(7.2, 3.35))
+fig, ax = plt.subplots(figsize=(7.2, 3.8))
 fig.subplots_adjust(left=0.35, right=0.80, top=0.90, bottom=0.18)
 ys = list(range(len(rows)))[::-1]
 for y, (label, n, est, lo, hi, color, tag) in zip(ys, rows):
@@ -87,7 +93,7 @@ ax2.tick_params(axis="both", labelsize=7.5)
 for s in ["top", "right"]:
     ax2.spines[s].set_visible(False)
 ax2.set_title("Cumulative estimate by publication year", fontsize=9.5, loc="left", pad=8)
-ax2.text(2018.2, 1.285, "131 main-window trials; final 1.10 (1.07–1.13)",
+ax2.text(2018.2, 1.285, "131 main-window trials; final %.2f (%.2f–%.2f)" % g("Primary (131)", "Overall"),
          fontsize=7.4, color=GREY, va="top",
          bbox=dict(facecolor="white", edgecolor="none", alpha=0.80, pad=1.2))
 

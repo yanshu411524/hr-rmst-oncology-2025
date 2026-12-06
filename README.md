@@ -2,22 +2,24 @@
 
 This repository contains the trial-level dataset, analysis code, search strategy, protocol, and adjudication records for the manuscript:
 
-> Hazard ratios remain more optimistic than restricted mean survival time ratios in oncology randomised trials, 2015–2025: a meta-epidemiological study of 131 trials with optimism concentrated in non–overall-survival endpoints.
+> Hazard ratios remain more optimistic than restricted mean survival time ratios in oncology randomised trials a decade on: a meta-epidemiological study of 131 trials, 2015–2025.
 
 **Protocol / registration:** https://osf.io/8vsqn/
 
-The primary analysis is the **131 main-window** set (125 trials meeting the 5% reconstruction rule plus 6 methodological exceptions). A **125-trial sensitivity** analysis excludes the 6 methodological exceptions. The **2014 calibration cohort (25 trials)** is reported separately and is not pooled.
+The primary analysis is the **131 main-window** set (125 trials meeting the 5% reconstruction rule plus 6 methodological exceptions). A **125-trial sensitivity** analysis excludes the 6 methodological exceptions; this is the protocol-concordant analysis. The **2014 calibration cohort (25 trials)** is reported separately and is not pooled.
 
 ## Repository contents
 
 ```
 data/
   trial_level_dataset.csv     one row per adjudicated trial (n = 158; analysis_set column)
-  结果_最终.csv                primary (131), subgroup, interaction, NPH, sensitivity estimates
-  主表_汇总.csv                trial-level reconstruction table
-  bootstrap_方差.csv           bootstrap variance (200 resamples)
-  次要结果_修正.csv            corrected significance-disagreement/direction-reversal
+  结果_最终.csv                all reported estimates: primary (131), subgroups, interactions,
+                              multivariable meta-regression, sensitivity, NPH (exact CIs)
+  主表_汇总.csv                trial-level reconstruction table (working version)
+  bootstrap_方差_采用IPD.csv   observed log ratio and bootstrap variance from the adopted IPD
+  次要结果_采用IPD.csv         significance disagreement and direction reversal (adopted IPD)
   图5_校准数据.csv             values plotted in Figure 5B
+  补充图_S2_累积数据.csv        cumulative estimates plotted in Figure S2
 analysis_code/                search, screening, reconstruction summary, bootstrap, meta-analysis,
                               secondary analysis, figure, table, and manuscript scripts
 search/检索式.md              PubMed search strategy
@@ -48,9 +50,11 @@ tables/tables.docx            Table 1–2
 | `tstar` | RMST horizon (minimum of the largest observed event time in the two arms) |
 | `rmst_arm0`, `rmst_arm1` | RMST in control and experimental arms |
 | `adjudication` | Which reconstruction was adopted and why |
-| `bootstrap_vi` | Bootstrap variance of `log(ratio)`; `NA` for the 2 calibration trials without IPD |
+| `log_ratio` | Observed `log(ratio)` from the adopted reconstruction (the effect size pooled) |
+| `bootstrap_vi` | Bootstrap variance of `log(ratio)` (200 resamples of the adopted IPD at the fixed horizon `tstar`); `NA` for the 2 calibration trials without IPD |
+| `ipd_source` | Working-file path of the adopted reconstruction (files available on request) |
 | `is_os` | `1` for overall survival |
-| `is_io` | `1` for immunotherapy (keyword-based classification) |
+| `is_io` | `1` if the experimental arm contains an immune checkpoint inhibitor |
 | `significance_disagreement` | Corrected secondary outcome (HR 95% CI vs RMST difference P) |
 | `direction_reversal` | Corrected secondary outcome (opposite sides of the null) |
 
@@ -61,9 +65,9 @@ Run order:
 1. `00_检索_PubMed.py` — PubMed search (main window and 2014 calibration).
 2. `00_生成筛选表.py` — screening tables.
 3. `01_汇总数据.py` — assemble the trial-level reconstruction table.
-4. `04_bootstrap_方差.R` — bootstrap variance (200 resamples; seed 20261201).
-5. `28_主分析_最终锁定.R` — final 131 main-window primary, subgroup, interaction, NPH, and sensitivity estimates (plus `29_生成结果CSV_131.R` to regenerate `结果_最终.csv`).
-6. `18_次要结果_修正.R` — corrected secondary outcomes using the adopted IPD.
+4. `36_bootstrap_采用IPD.R` — for each trial, identifies the adopted reconstruction (the IPD that reproduces the locked HR and RMST ratio), computes the observed log ratio, and estimates its bootstrap variance (200 resamples at the fixed horizon; seed 20261201).
+5. `37_权威结果_修正版.R` — all reported estimates (primary, subgroups, interactions, multivariable meta-regression, sensitivity analyses, prediction interval, Egger test, NPH with exact CIs); writes `结果_最终.csv`.
+6. `38_次要结果_采用IPD.R` — significance disagreement and direction reversal on the adopted IPD.
 7. `19_图1_PRISMA_规范版.py`, `20_图2_森林_最终.py`, `21_图3_NPH_最终.py`, `22_图4_散点_最终.py`, `16_修正_图5_校准一致性.py` — figures.
 8. `23_表1表2_最终.py`, `26_正文_最终_clean.py`, `27_配套_最终.py` — tables and submission documents.
 
@@ -71,12 +75,18 @@ The scripts use absolute paths from the working project. To reproduce elsewhere,
 
 ## Key results
 
-- Primary (131 main window): pooled HR/RMST ratio **1.10 (95% CI 1.07–1.13)**, I² = 90.3%.
-- 125-trial sensitivity (6 methodological exceptions excluded): **1.10 (1.07–1.13)**, I² = 90.8%.
-- 2014 calibration (25): **1.10 (1.03–1.17)**, I² = 94.6%; not pooled.
-- OS (53) **1.06 (1.03–1.08)** vs non-OS (78) **1.14 (1.09–1.20)**, interaction P = 0.042.
+- Primary (131 main window): pooled HR/RMST ratio **1.10 (95% CI 1.07–1.12)**, I² = 78.3%; 95% prediction interval 0.91–1.32.
+- 2015–2020 (70) **1.11 (1.07–1.15)** vs 2021–2025 (61) **1.09 (1.06–1.12)**, interaction P = 0.65 (prespecified).
+- 125-trial sensitivity (protocol-concordant): **1.09 (1.07–1.12)**, I² = 79.3%.
+- 2014 calibration (25): **1.07 (1.03–1.12)**, I² = 84.9%; not pooled.
+- Exploratory: OS (53) **1.06 (1.04–1.08)** vs non-OS (78) **1.13 (1.09–1.17)**, interaction P = 0.023 (multivariable P = 0.036); immunotherapy (23) **1.10** vs non-immunotherapy (108) **1.10**, P = 0.93.
+- Nonproportional hazards: 30/131 (22.9%, exact 95% CI 16.0–31.1); immunotherapy 12/23 (52.2%) vs 18/108 (16.7%), OR 5.36.
 - 5% rule: **150/158 (94.9%)** within 5%; 8/158 (5.1%) methodological exceptions (6 main-window + 2 calibration without variance).
 - Secondary: significance disagreement 8/131 (6.1%); direction reversal 3/131 (2.3%).
+
+## Correction log
+
+- 2026-12-06: Before submission, an audit found that the earlier analysis pooled the mean of the bootstrap replicates rather than the observed log ratio, sometimes from a reconstruction other than the adopted one, and with a horizon that varied across resamples. `36_bootstrap_采用IPD.R` and `37_权威结果_修正版.R` replace the earlier scripts. The headline estimate was unchanged (1.10); subgroup estimates changed (notably period 1.14 vs 1.07 became 1.11 vs 1.09). Immunotherapy classification was corrected (ENRICH removed; COMBI-i added). Secondary outcomes were recomputed on the adopted IPD and were unchanged.
 
 ## What is not included
 

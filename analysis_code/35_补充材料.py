@@ -151,7 +151,7 @@ set_run_font(tr, size=16, bold=True)
 sp = doc.add_paragraph()
 sp.alignment = WD_ALIGN_PARAGRAPH.CENTER
 sp.paragraph_format.space_after = Pt(2)
-sr = sp.add_run("Hazard ratios remain more optimistic than restricted mean survival time ratios in oncology randomised trials, 2015–2025: a meta-epidemiological study of 131 trials with optimism concentrated in non–overall-survival endpoints")
+sr = sp.add_run("Hazard ratios remain more optimistic than restricted mean survival time ratios in oncology randomised trials a decade on: a meta-epidemiological study of 131 trials, 2015–2025")
 set_run_font(sr, size=10.5, bold=True)
 
 body(doc, "This supplement contains Supplementary Methods, Tables S1–S5, and Figures S1–S3. It is cited in the main manuscript as Supplementary material.", size=9.5, italic=True)
@@ -170,15 +170,15 @@ body(doc, 'Cancer: (Neoplasms[Mesh] OR cancer[tiab] OR carcinoma[tiab] OR sarcom
 
 heading(doc, "Screening, eligibility, and reconstruction", size=11)
 body(doc, "Two reviewers independently screened titles and abstracts in random order (fixed seed 20261201); full texts were assessed by two reviewers, with disagreements resolved by a third. Eligible trials were phase 3, parallel-group, superiority or non-inferiority oncology randomised trials that reported at least one digitizable Kaplan–Meier curve and the hazard ratio for the selected time-to-event outcome.")
-body(doc, "Each curve was digitised twice, once with a semi-automated workflow and once independently by a human reviewer. Individual patient data were reconstructed in R with the Guyot algorithm. The reconstruction was accepted when the reconstructed hazard ratio differed from the published hazard ratio by less than 5% in absolute terms and the two independent reconstructions agreed. Failures were re-digitised or adjudicated by a third reviewer. When the published hazard ratio was a stratified Cox estimate and reconstruction could not stratify, the trial was retained as a methodological exception.")
+body(doc, "Each curve was digitised by two reviewers working independently and without access to the published hazard ratio, once with a semi-automated workflow and once by a human reviewer. Two complete reconstructions were obtained for 148 of 158 adjudicated trials (93.7%); for the remaining 10, the second reconstruction was not completed and the single reconstruction, which met the 5% rule, was adopted. Individual patient data were reconstructed in R with the Guyot algorithm. The published hazard ratio was used only after digitisation: the reconstruction was accepted when the reconstructed hazard ratio differed from the published hazard ratio by less than 5% in absolute terms. Failures were re-digitised or adjudicated by a third reviewer. When the published hazard ratio was a stratified Cox estimate and reconstruction could not stratify, the trial was retained as a methodological exception.")
 body(doc, "One trial (PMID 29856685) was redrawn; the final reconstructed hazard ratio was 0.2099, 4.96% above the published 0.20, and was included in the primary analysis. Six main-window trials remained outside the 5% rule for methodological reasons and were retained in the primary analysis, with a sensitivity analysis restricted to the 125 trials meeting the 5% rule (Table S4).")
 
 heading(doc, "Statistical analysis", size=11)
-body(doc, "The trial-level ratio was defined as the oriented hazard ratio divided by the oriented RMST ratio, with both oriented so that values greater than one favoured the experimental arm. Ratios were pooled on the log scale with a random-effects model (restricted maximum likelihood) and bootstrap variance (200 resamples of the reconstructed individual patient data per trial; seed 20261201). The pooled ratio and 95% confidence interval were transformed back to the original scale; between-trial heterogeneity was summarised with I².")
-body(doc, "Nonproportional hazards was assessed with the Grambsch–Therneau test at P < 0.10. Subgroups were defined by period (2015–2020 vs 2021–2025), outcome (overall survival vs non–overall survival), and treatment class (immunotherapy vs non-immunotherapy). Differences were tested by adding the subgroup as a moderator; interaction P values and ratios of ratios are reported. Prespecified sensitivity analyses included the 125-trial set restricted to trials meeting the 5% rule, a fixed-effect model, restriction to overall survival, and a model using the variance implied by the reconstructed hazard ratio confidence interval. The 2014 calibration cohort was analysed separately with the same rules and was not pooled.")
+body(doc, "The trial-level ratio was defined as the oriented hazard ratio divided by the oriented RMST ratio, with both oriented so that values greater than one favoured the experimental arm. The trial-level log ratio was computed from the adopted reconstruction. Within-trial variance was estimated by bootstrap: 200 resamples of the adopted individual patient data per trial (seed 20261201), with the hazard ratio and RMST ratio re-estimated in each resample at the trial's fixed time horizon (truncated to the shorter maximum follow-up of the two arms if a resample did not reach it). Log ratios were pooled with a random-effects model (restricted maximum likelihood). The pooled ratio and 95% confidence interval were transformed back to the original scale; between-trial heterogeneity was summarised with I², τ², and a 95% prediction interval.")
+body(doc, "Nonproportional hazards was assessed with the Grambsch–Therneau test at P < 0.10; its prevalence is reported with exact (Clopper–Pearson) 95% confidence intervals and compared between groups with Fisher's exact test. The period comparison (2015–2020 vs 2021–2025) was prespecified. Comparisons by outcome (overall survival vs non–overall survival), treatment class (immunotherapy vs non-immunotherapy), and proportional hazards status were not in the protocol and are exploratory; each was tested by adding the factor as a moderator, and a multivariable meta-regression included all four factors and the log time horizon. Immunotherapy was defined as any immune checkpoint inhibitor (anti–PD-1, anti–PD-L1, or anti–CTLA-4) in the experimental arm. Sensitivity analyses prespecified in the protocol were restriction to overall survival, restriction to trials with proportional hazards, and a fixed-effect model. Added analyses were restriction to the 125 trials meeting the 5% rule, a variance model using the reconstructed hazard ratio standard error, leave-one-out analysis, and Egger's regression test for small-study effects. The 2014 calibration cohort was analysed separately with the same rules and was not pooled.")
 
 heading(doc, "Protocol deviations", size=11)
-body(doc, "The protocol specified a working quota of 60 trials per period. Screening was completed for all records, and 70 and 61 main-window trials were eligible in 2015–2020 and 2021–2025. The primary analysis comprised all 131 main-window trials; the six methodological exceptions were retained, with a sensitivity analysis restricted to the 125 trials meeting the 5% rule. The 60-trial figure was a screening quota, not an analysis minimum. These deviations are summarised in Table S5.")
+body(doc, "The protocol specified a working quota of 60 trials per period; screening was completed for all records, and 70 and 61 main-window trials were eligible. The protocol stated that a trial whose curve could not be reconstructed within 5% would be excluded; the six stratified-Cox exceptions were retained in the primary analysis, and the protocol-concordant analysis restricted to the 125 trials meeting the 5% rule is reported and gave the same estimate. The protocol specified two independent reconstructions per curve; 10 trials had one. Bootstrap variance, the outcome, treatment-class, and proportional-hazards comparisons, the multivariable meta-regression, and four sensitivity analyses were added after registration. Data and code were deposited on GitHub rather than the Open Science Framework. These deviations are summarised in Table S5.")
 
 heading(doc, "Data and code availability", size=11)
 body(doc, "The trial-level dataset, search strings, and analysis code are available at GitHub (https://github.com/yanshu411524/hr-rmst-oncology-2025). The study protocol is publicly available at the Open Science Framework (https://osf.io/8vsqn/).")
@@ -190,7 +190,7 @@ R = read_results()
 table_caption(doc, "Table S1. Analysis sets and denominators")
 rows_s1 = [
     ("Primary (131 main window)", "Main window; includes 6 methodological exceptions", "131", est(R[("Primary (131)", "Overall")]), i2(R[("Primary (131)", "Overall")])),
-    ("Sensitivity (125)", "Main window; 5% rule met; 6 methodological exceptions excluded", "125", "1.10 (1.07–1.13)", "90.8"),
+    ("Sensitivity (125)", "Main window; 5% rule met; 6 methodological exceptions excluded", "125", est(R[("Sensitivity (131)", "125 meeting 5% rule")]), i2(R[("Sensitivity (131)", "125 meeting 5% rule")])),
     ("Calibration (25)", "July–December 2014; analysed separately, not pooled", "25", est(R[("Calibration (2014 H2)", "Overall")]), i2(R[("Calibration (2014 H2)", "Overall")])),
     ("Adjudicated trials", "All trials with an adjudicated reconstruction", "158", "—", "—"),
     ("Analysed trials", "Trials contributing to at least one pooled analysis", "156", "—", "—"),
@@ -200,37 +200,44 @@ three_line_table(doc, ["Analysis set", "Definition", "n", "Ratio (95% CI)", "I²
                  widths=[1.35, 2.55, 0.45, 1.20, 0.55])
 note(doc, "125 trials meeting the 5% rule + 6 methodological exceptions = 131 main-window trials. 131 main-window trials + 25 calibration trials = 156 analysed trials; 158 adjudicated trials include 2 calibration trials without bootstrap variance. The 5% rule was met in 150/158 adjudicated trials (94.9%); 8/158 (5.1%) were outside the rule (6 main-window and 2 calibration without variance).")
 
-table_caption(doc, "Table S2. Subgroup and interaction analyses in the 131 main-window trials")
+def rr(row):
+    return f'{float(row["est"]):.3f} ({float(row["lo"]):.3f}–{float(row["hi"]):.3f})'
+
+table_caption(doc, "Table S2. Subgroup, interaction, and multivariable meta-regression analyses in the 131 main-window trials")
 rows_s2 = [
     ("2015–2020", "70", est(R[("Primary (131)", "2015-2020")]), i2(R[("Primary (131)", "2015-2020")]), "—", "—"),
     ("2021–2025", "61", est(R[("Primary (131)", "2021-2025")]), i2(R[("Primary (131)", "2021-2025")]), "—", "—"),
     ("Period interaction", "—", "—", "—", pval(R[("Interaction (131)", "Period")]), "—"),
     ("Overall survival", "53", est(R[("Primary (131)", "Overall survival")]), i2(R[("Primary (131)", "Overall survival")]), "—", "—"),
     ("Non–overall survival", "78", est(R[("Primary (131)", "Non-overall survival")]), i2(R[("Primary (131)", "Non-overall survival")]), "—", "—"),
-    ("OS vs non-OS interaction", "—", "—", "—", pval(R[("Interaction (131)", "OS vs non-OS")]), "0.944 (0.894–0.998)"),
+    ("OS vs non-OS interaction", "—", "—", "—", pval(R[("Interaction (131)", "OS vs non-OS")]), rr(R[("Interaction (131)", "OS vs non-OS")])),
     ("Immunotherapy", "23", est(R[("Primary (131)", "Immunotherapy")]), i2(R[("Primary (131)", "Immunotherapy")]), "—", "—"),
     ("Non-immunotherapy", "108", est(R[("Primary (131)", "Non-immunotherapy")]), i2(R[("Primary (131)", "Non-immunotherapy")]), "—", "—"),
-    ("IO vs non-IO interaction", "—", "—", "—", pval(R[("Interaction (131)", "IO vs non-IO")]), "0.963 (0.897–1.034)"),
+    ("IO vs non-IO interaction", "—", "—", "—", pval(R[("Interaction (131)", "IO vs non-IO")]), rr(R[("Interaction (131)", "IO vs non-IO")])),
     ("Nonproportional hazards", "30", est(R[("Primary (131)", "Nonproportional hazards")]), i2(R[("Primary (131)", "Nonproportional hazards")]), "—", "—"),
     ("Proportional hazards", "101", est(R[("Primary (131)", "Proportional hazards")]), i2(R[("Primary (131)", "Proportional hazards")]), "—", "—"),
-    ("NPH vs PH interaction", "—", "—", "—", pval(R[("Interaction (131)", "NPH vs PH")]), "1.007 (0.943–1.076)"),
-]
+    ("NPH vs PH interaction", "—", "—", "—", pval(R[("Interaction (131)", "NPH vs PH")]), rr(R[("Interaction (131)", "NPH vs PH")])),
+] + [("Multivariable: " + k, "131", "—", "—", pval(R[("Meta-regression (131, multivariable)", k)]), rr(R[("Meta-regression (131, multivariable)", k)]))
+     for k in ("OS vs non-OS", "IO vs non-IO", "2021-2025 vs 2015-2020", "NPH vs PH", "log(tau), per unit")]
 three_line_table(doc, ["Subgroup", "n", "Ratio (95% CI)", "I² (%)", "Interaction P", "Ratio of ratios (95% CI)"], rows_s2,
                  widths=[1.45, 0.40, 1.15, 0.55, 0.85, 1.35])
-note(doc, "NPH was present in 30/131 trials (22.9%) overall: 13/23 (56.5%) in immunotherapy trials vs 17/108 (15.7%) in non-immunotherapy trials (odds ratio 6.96; Fisher P = 0.00011). Interaction P values are tests for subgroup differences; ratios of ratios are the ratio of the subgroup ratios.")
+note(doc, "The period comparison was prespecified; the outcome, treatment-class, and proportional-hazards comparisons and the multivariable meta-regression are exploratory and unadjusted for multiplicity. The multivariable model included outcome, treatment class, period, nonproportional hazards, and the log time horizon simultaneously. NPH was present in 30/131 trials (22.9%, exact 95% CI 16.0–31.1): 12/23 (52.2%) in immunotherapy trials vs 18/108 (16.7%) in non-immunotherapy trials (odds ratio 5.36; Fisher P < 0.001).")
 
 table_caption(doc, "Table S3. Sensitivity analyses")
 rows_s3 = [
     ("Primary (131 main window)", "131", est(R[("Primary (131)", "Overall")]), i2(R[("Primary (131)", "Overall")])),
-    ("125 with 6 exceptions excluded", "125", "1.10 (1.07–1.13)", "90.8"),
-    ("Fixed-effect model", "131", est(R[("Sensitivity (131)", "Fixed effect")]), "—"),
-    ("Overall survival only", "53", est(R[("Sensitivity (131)", "OS only")]), i2(R[("Sensitivity (131)", "OS only")])),
-    ("HR-CI variance model", "131", est(R[("Sensitivity (131)", "HR-CI variance")]), i2(R[("Sensitivity (131)", "HR-CI variance")])),
+    ("125 meeting the 5% rule (protocol-concordant)", "125", est(R[("Sensitivity (131)", "125 meeting 5% rule")]), i2(R[("Sensitivity (131)", "125 meeting 5% rule")])),
+    ("Fixed-effect model (prespecified)", "131", est(R[("Sensitivity (131)", "Fixed effect")]), "—"),
+    ("Overall survival only (prespecified)", "53", est(R[("Sensitivity (131)", "OS only")]), i2(R[("Sensitivity (131)", "OS only")])),
+    ("Proportional hazards only (prespecified)", "101", est(R[("Sensitivity (131)", "Proportional hazards only")]), i2(R[("Sensitivity (131)", "Proportional hazards only")])),
+    ("HR standard-error variance model", "131", est(R[("Sensitivity (131)", "HR-CI variance")]), i2(R[("Sensitivity (131)", "HR-CI variance")])),
+    ("Leave-one-out (range of estimates)", "130", "%.2f–%.2f" % (float(R[("Sensitivity (131)", "Leave-one-out range")]["lo"]), float(R[("Sensitivity (131)", "Leave-one-out range")]["hi"])), "—"),
+    ("95% prediction interval (primary)", "131", "%.2f–%.2f" % (float(R[("Primary (131)", "95% prediction interval")]["lo"]), float(R[("Primary (131)", "95% prediction interval")]["hi"])), "—"),
     ("Calibration 2014", "25", est(R[("Calibration (2014 H2)", "Overall")]), i2(R[("Calibration (2014 H2)", "Overall")])),
 ]
 three_line_table(doc, ["Analysis", "n", "Ratio (95% CI)", "I² (%)"], rows_s3,
                  widths=[1.85, 0.50, 1.35, 0.65])
-note(doc, "All analyses used the observed trial-level ratio and bootstrap variance except the HR-CI variance model, which used the variance implied by the reconstructed hazard ratio confidence interval. The fixed-effect model does not estimate between-trial variance; I² is not reported.")
+note(doc, "All analyses used the observed trial-level ratio and bootstrap variance except the HR standard-error variance model, which used the variance of the reconstructed log hazard ratio. The fixed-effect model does not estimate between-trial variance; I² is not reported. Egger's regression test for small-study effects: z = %s, P < 0.001; smaller trials had larger ratios." % R[("Sensitivity (131)", "Egger regression test")]["note"].split("= ")[1])
 
 
 # Table S4: six methodological exceptions (main window)
@@ -271,16 +278,21 @@ note(doc, "These six trials did not meet the 5% rule for methodological reasons 
 # Table S5: protocol deviations
 rows_s5 = [
     ("Screening quota", "60 trials per period", "70 and 61 eligible in the two periods", "Screening quota, not an analysis minimum; 131 primary; 125 sensitivity"),
-    ("Primary analysis set", "All eligible trials", "131 main window (6 exceptions retained)", "6 exceptions retained; 125-trial sensitivity reported"),
-    ("5% reconstruction rule", "Within 5%; two reconstructions agree", "150/158 adjudicated within (94.9%); 8/158 outside (5.1%)", "6 main-window + 2 calibration exceptions; reported"),
+    ("Primary analysis set", "Trials whose curve cannot be reconstructed within 5% are excluded", "131 main window (6 stratified-Cox exceptions retained)", "Protocol-concordant 125-trial analysis reported: 1.09 (1.07–1.12)"),
+    ("5% reconstruction rule", "Within 5%", "150/158 adjudicated within (94.9%); 8/158 outside (5.1%)", "6 main-window + 2 calibration exceptions; reported"),
+    ("Duplicate digitisation", "Each curve digitised twice, independently", "Two complete reconstructions in 148/158; one in 10", "Single reconstruction met the 5% rule; reported"),
+    ("Within-trial variance", "Not specified", "Bootstrap, 200 resamples at fixed horizon", "Added; HR standard-error variance as sensitivity"),
+    ("Subgroup comparisons", "Period only", "Plus outcome, treatment class, PH status, multivariable model", "Labelled exploratory; unadjusted P values"),
+    ("Sensitivity analyses", "OS only; PH only; fixed effect", "Plus 125-trial set, HR-SE variance, leave-one-out, Egger test", "All reported (Table S3)"),
+    ("NPH prevalence", "Exact 95% CI", "Exact (Clopper–Pearson) 95% CI", "As registered"),
     ("Trial 29856685", "No exception", "Redrawn; HR 0.2099 vs published 0.20 (4.96%)", "Included in the 131 primary"),
-    ("Data/code availability", "OSF deposition", "GitHub repository; OSF protocol", "Registration update"),
+    ("Data/code availability", "OSF deposition", "GitHub repository; OSF protocol", "OSF project links to the repository"),
     ("2014 calibration", "Five journals, July–December 2014", "25 analysed; 2 without variance", "Separate; not pooled"),
 ]
 table_caption(doc, "Table S5. Protocol deviations and analysis-set decisions")
 three_line_table(doc, ["Item", "Registered", "Actual", "Handling"], rows_s5,
                  widths=[1.30, 1.70, 1.95, 1.65], font_size=8.0, header_size=8.0)
-note(doc, "The 60-trial figure was a screening quota; a total below it did not stop the study or change the eligibility rules. The primary analysis comprised all 131 main-window trials, with the 6 methodological exceptions retained and a sensitivity analysis restricted to the 125 trials meeting the 5% rule.")
+note(doc, "The 60-trial figure was a screening quota; a total below it did not stop the study or change the eligibility rules. The protocol-concordant analysis (125 trials meeting the 5% rule) gave the same estimate as the primary analysis.")
 
 
 # ---------------- Figures ----------------
@@ -307,7 +319,7 @@ figure_block(os.path.join(FIG, "FigureS1_Sensitivity.png"),
 
 figure_block(os.path.join(FIG, "FigureS2_Cumulative.png"),
              "Figure S2. Cumulative estimate by publication year.",
-             "Cumulative random-effects estimate by publication year. The shaded band is the 95% confidence interval; the dashed line is 1.11. The final estimate for the 131 main-window trials is 1.10 (95% CI 1.07–1.13). Early cumulative estimates (2015–2017) are based on few trials and are unstable; the V shape should not be interpreted as a temporal trend.")
+             "Cumulative random-effects estimate by publication year. The shaded band is the 95% confidence interval; the dashed line is 1.11. The final estimate for the 131 main-window trials is 1.10 (95% CI 1.07–1.12). Early cumulative estimates are based on few trials and are unstable.")
 
 figure_block(os.path.join(FIG, "FigureS3_BlandAltman.png"),
              "Figure S3. Reconstruction agreement (Bland–Altman).",

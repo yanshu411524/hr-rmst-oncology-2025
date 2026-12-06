@@ -76,20 +76,20 @@ add_table(
     "Table 1. Pooled ratio of the reconstructed hazard ratio to the restricted mean survival time ratio",
     ["Subgroup", "n", "Ratio (95% CI)", "I² (%)", "P"],
     [
-        ["Overall (main window)", "131", "1.10 (1.07–1.13)", "90.3", "—"],
+        ["Overall (main window)", "131", "1.10 (1.07–1.12)", "78.3", "—"],
         ["GROUP:By period", "", "", "", ""],
-        ["  2015–2020", "70", "1.14 (1.09–1.19)", "93.9", "0.086"],
-        ["  2021–2025", "61", "1.07 (1.04–1.10)", "79.5", ""],
-        ["GROUP:By outcome", "", "", "", ""],
-        ["  Overall survival", "53", "1.06 (1.03–1.08)", "57.4", "0.042"],
-        ["  Non–overall survival", "78", "1.14 (1.09–1.20)", "93.2", ""],
-        ["GROUP:By treatment class", "", "", "", ""],
-        ["  Immunotherapy", "23", "1.07 (1.02–1.13)", "81.7", "0.296"],
-        ["  Non-immunotherapy", "108", "1.11 (1.08–1.15)", "91.7", ""],
+        ["  2015–2020", "70", "1.11 (1.07–1.15)", "86.0", "0.645"],
+        ["  2021–2025", "61", "1.09 (1.06–1.12)", "66.4", ""],
+        ["GROUP:By outcome (exploratory)", "", "", "", ""],
+        ["  Overall survival", "53", "1.06 (1.04–1.08)", "29.9", "0.023"],
+        ["  Non–overall survival", "78", "1.13 (1.09–1.17)", "86.4", ""],
+        ["GROUP:By treatment class (exploratory)", "", "", "", ""],
+        ["  Immunotherapy", "23", "1.10 (1.06–1.14)", "59.5", "0.930"],
+        ["  Non-immunotherapy", "108", "1.10 (1.07–1.13)", "82.6", ""],
         ["GROUP:Calibration (separate)", "", "", "", ""],
-        ["  2014 calibration", "25", "1.10 (1.03–1.17)", "94.6", "—"],
+        ["  2014 calibration", "25", "1.07 (1.03–1.12)", "84.9", "—"],
     ],
-    "CI, confidence interval; I², heterogeneity. P values are tests for interaction. The primary analysis comprised all 131 main-window trials (125 meeting the 5% reconstruction rule plus 6 methodological exceptions whose discrepancy was attributable to stratified versus unstratified Cox estimation); the 125 trials meeting the 5% rule are reported as a sensitivity analysis (1.10, 95% CI 1.07–1.13). The 2014 calibration cohort is reported separately and is not pooled."
+    "CI, confidence interval; I², heterogeneity. P values are tests for interaction; the period comparison was prespecified and the outcome and treatment-class comparisons are exploratory. The primary analysis comprised all 131 main-window trials (125 meeting the 5% reconstruction rule plus 6 methodological exceptions whose discrepancy was attributable to stratified versus unstratified Cox estimation); the 125 trials meeting the 5% rule are reported as a sensitivity analysis (1.09, 95% CI 1.07–1.12). 95% prediction interval for the overall estimate: 0.91–1.32. The 2014 calibration cohort is reported separately and is not pooled."
 )
 
 add_table(
@@ -102,10 +102,10 @@ add_table(
         ["GROUP:Calibration (separate)", "", "", ""],
         ["  2014 calibration", "6/25 (24.0)", "1/25 (4.0)", "1/25 (4.0)"],
         ["GROUP:Treatment class (main window)", "", "", ""],
-        ["  Immunotherapy", "13/23 (56.5)", "—", "—"],
-        ["  Non-immunotherapy", "17/108 (15.7)", "—", "—"],
+        ["  Immunotherapy", "12/23 (52.2)", "—", "—"],
+        ["  Non-immunotherapy", "18/108 (16.7)", "—", "—"],
     ],
-    "NPH, nonproportional hazards (Grambsch–Therneau P < .10), assessed on the final adopted reconstruction. Significance disagreement: the reconstructed HR and the RMST ratio disagree on statistical significance (one 95% CI excludes the null and the other does not). Direction reversal: the two measures fall on opposite sides of the null. Both were computed on the final adopted reconstruction. The 2014 calibration cohort is reported separately. IO vs non-IO NPH: odds ratio 6.96, Fisher P = 0.00011."
+    "NPH, nonproportional hazards (Grambsch–Therneau P < .10), assessed on the final adopted reconstruction. Significance disagreement: the reconstructed HR and the RMST ratio disagree on statistical significance (one 95% CI excludes the null and the other does not). Direction reversal: the two measures fall on opposite sides of the null. Both were computed on the final adopted reconstruction. The 2014 calibration cohort is reported separately. Exact (Clopper–Pearson) 95% CIs for NPH: overall 16.0–31.1%; 2015–2020 10.3–29.7%; 2021–2025 17.1–40.8%; calibration 9.4–45.1%; immunotherapy 30.6–73.2%; non-immunotherapy 10.2–25.1%. Immunotherapy vs non-immunotherapy NPH: odds ratio 5.36, Fisher P < 0.001."
 )
 
 out = os.path.join(OUT, "Table 1 and 2.docx")

@@ -32,10 +32,10 @@ rows = [
     ("header", "By period", None, False, False),
     ("row", "  2015–2020", get("Primary (131)", "2015-2020"), False, False),
     ("row", "  2021–2025", get("Primary (131)", "2021-2025"), False, False),
-    ("header", "By outcome", None, False, False),
+    ("header", "By outcome (exploratory)", None, False, False),
     ("row", "  Overall survival", get("Primary (131)", "Overall survival"), False, False),
     ("row", "  Non–overall survival", get("Primary (131)", "Non-overall survival"), False, False),
-    ("header", "By treatment class", None, False, False),
+    ("header", "By treatment class (exploratory)", None, False, False),
     ("row", "  Immunotherapy", get("Primary (131)", "Immunotherapy"), False, False),
     ("row", "  Non-immunotherapy", get("Primary (131)", "Non-immunotherapy"), False, False),
     ("header", "Calibration (separate)", None, False, False),
@@ -104,7 +104,7 @@ axF.spines["left"].set_visible(False)
 axF.grid(axis="y", linestyle=":", color="#CCCCCC", linewidth=0.5, zorder=1)
 
 fig.text(0.06, 0.015,
-         "P values are tests for interaction. The 2014 calibration cohort is reported separately and is not pooled.",
+         "P values are tests for interaction; outcome and treatment-class comparisons were not prespecified. The 2014 calibration cohort is reported separately and is not pooled.",
          ha="left", va="bottom", fontsize=7.2, style="italic", color="#555555")
 
 fig.subplots_adjust(left=0.07, right=0.985, top=0.93, bottom=0.14)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# 21_图3_NPH_最终.py —— Figure 3：非比例风险（Wilson 95% CI）
-# 主窗口 131；校准 25 单独；IO 13/23 vs 非 IO 17/108
+# 21_图3_NPH_最终.py —— Figure 3：非比例风险（精确 Clopper–Pearson 95% CI，方案规定）
+# 主窗口 131；校准 25 单独；IO 12/23 vs 非 IO 18/108
 # 输出：Journal of Clinical Epidemiology/figures/Figure 3.{png,pdf}
 
 import os
@@ -8,21 +8,20 @@ import math
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from scipy.stats import beta
 
 plt.rcParams.update({"font.family": "Times New Roman", "font.size": 9})
 HERE = "/Volumes/My PSSD/肿瘤RCT的HR与RMST_顶刊更新"
 OUT = os.path.join(HERE, "Journal of Clinical Epidemiology", "figures")
 os.makedirs(OUT, exist_ok=True)
 
-def wilson(k, n, z=1.959964):
-    p = k / n
-    den = 1 + z * z / n
-    centre = (p + z * z / (2 * n)) / den
-    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
-    return p * 100, centre * 100 - half * 100, centre * 100 + half * 100
+def exact_ci(k, n):
+    lo = beta.ppf(0.025, k, n - k + 1) if k > 0 else 0.0
+    hi = beta.ppf(0.975, k + 1, n - k) if k < n else 1.0
+    return k / n * 100, lo * 100, hi * 100
 
 def dot(ax, x, k, n, color, label=None, marker="o", ms=6):
-    p, lo, hi = wilson(k, n)
+    p, lo, hi = exact_ci(k, n)
     ax.errorbar([x], [p], yerr=[[p - lo], [hi - p]], fmt=marker, color=color,
                 markersize=ms, capsize=3, elinewidth=1.1, markeredgecolor="white",
                 markeredgewidth=0.4, zorder=3, label=label)
@@ -40,7 +39,7 @@ for x, (k, n, c) in zip(xs, data):
 ax.set_xticks(xs)
 ax.set_xticklabels(labels, fontsize=8.2)
 ax.set_xlim(-0.5, 3.5)
-ax.set_ylim(0, 50)
+ax.set_ylim(0, 55)
 ax.set_ylabel("Nonproportional hazards (%)", fontsize=9)
 ax.set_title("A. By publication period", loc="left", fontsize=10, fontweight="bold")
 ax.spines["top"].set_visible(False)
@@ -49,17 +48,17 @@ ax.spines["right"].set_visible(False)
 # Panel B
 ax = axes[1]
 xs = [0, 1]
-data = [(13, 23, "#C0392B"), (17, 108, "#2E75B6")]
+data = [(12, 23, "#C0392B"), (18, 108, "#2E75B6")]
 labels = ["Immunotherapy\n(n = 23)", "Non-IO\n(n = 108)"]
 for x, (k, n, c) in zip(xs, data):
     dot(ax, x, k, n, c)
 ax.set_xticks(xs)
 ax.set_xticklabels(labels, fontsize=8.2)
 ax.set_xlim(-0.6, 1.6)
-ax.set_ylim(0, 80)
+ax.set_ylim(0, 90)
 ax.set_ylabel("Nonproportional hazards (%)", fontsize=9)
 ax.set_title("B. Immunotherapy vs non-IO", loc="left", fontsize=10, fontweight="bold")
-ax.text(0.5, 66, "OR 6.96\nP = 0.00011", ha="center", va="top", fontsize=8.4)
+ax.text(0.5, 74, "OR 5.36\nP < 0.001", ha="center", va="top", fontsize=8.4)
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
