@@ -60,10 +60,10 @@ para("Discussion: The HR remains more optimistic than the RMST ratio, mainly for
 
 # ---------------- What is new? ----------------
 heading("What is new?")
-bullet("In 131 main-window oncology trials (2015–2025), the HR remained 1.10 (95% CI 1.07–1.13) times further from the null than the RMST ratio, consistent with 1.11 in 2016; 25 calibration trials gave 1.10 (1.03–1.17).")
-bullet("The discrepancy was concentrated in non–overall-survival endpoints: 1.06 (1.03–1.08) for overall survival versus 1.14 (1.09–1.20) for non–overall-survival endpoints (interaction P = 0.042).")
-bullet("Immunotherapy trials had more nonproportional hazards (56.5% vs 15.7%; odds ratio 6.96) but the HR–RMST ratio was not larger (1.07 vs 1.11; P = 0.296; NPH interaction P = 0.833).")
-bullet("Reconstruction quality was high (150/158, 94.9% within 5%); the 125 trials meeting the 5% rule gave a similar estimate (1.10, 95% CI 1.07–1.13).")
+bullet("Across 131 trials and a decade (2015–2025), the HR remained 1.10 (95% CI 1.07–1.13) times further from the null than the RMST ratio, essentially unchanged from the 1.11 reported in 2016 — the optimism is a persistent feature of oncology reporting, not an artefact of the immunotherapy era.")
+bullet("The optimism is specific to non–overall-survival endpoints (1.14, 95% CI 1.09–1.20); for overall survival the two measures nearly coincide (1.06, 95% CI 1.03–1.08; interaction P = 0.042).")
+bullet("Immunotherapy raised the prevalence of nonproportional hazards from 15.7% to 56.5% (odds ratio 6.96) but did not widen the HR–RMST gap (1.07 vs 1.11; P = 0.296) — the HR's interpretive problem in these trials is nonproportionality, not a larger RMST discrepancy.")
+bullet("Trialists and journals should report the RMST ratio and absolute difference alongside the HR, with an explicit nonproportional-hazards check, especially for surrogate (non–overall-survival) endpoints and immunotherapy comparisons.")
 
 # ---------------- Introduction ----------------
 heading("1. Introduction")

@@ -66,10 +66,10 @@ print("saved title page")
 # ---------------- Highlights ----------------
 doc = new_doc()
 para(doc, "Highlights", bold=True, size=12)
-bullet(doc, "In 131 main-window oncology trials (2015–2025), the hazard ratio was 1.10 (95% CI 1.07–1.13) times further from the null than the restricted mean survival time ratio, consistent with 1.11 in 2016.")
-bullet(doc, "The discrepancy was concentrated in non–overall-survival endpoints: 1.06 (1.03–1.08) for overall survival versus 1.14 (1.09–1.20) for non–overall-survival endpoints (interaction P = 0.042).")
-bullet(doc, "Immunotherapy trials had more nonproportional hazards (56.5% vs 15.7%; odds ratio 6.96) but no larger hazard-ratio–RMST ratio (1.07 vs 1.11; P = 0.296).")
-bullet(doc, "Reconstruction was within 5% in 150/158 trials (94.9%); the 125-trial sensitivity excluding the 6 methodological exceptions gave 1.10 (95% CI 1.07–1.13).")
+bullet(doc, "The HR was 1.10× further from the null than the RMST ratio in 131 oncology trials.")
+bullet(doc, "The HR–RMST gap was concentrated in non–overall-survival endpoints (1.14 vs 1.06).")
+bullet(doc, "Immunotherapy raised nonproportional hazards (56.5% vs 15.7%), not the HR–RMST gap.")
+bullet(doc, "Reconstructed HRs were within 5% of published in 150/158 trials (94.9%).")
 doc.save(os.path.join(OUT, "Highlights.docx"))
 
 # ---------------- Cover letter ----------------
