@@ -104,4 +104,4 @@ A language model provided limited technical assistance with data checking and co
 
 ## Contact
 
-Corresponding author: Liping Chen, MD — Division of Biliary Surgery, Department of General Surgery, West China Hospital, Sichuan University, Chengdu 610041, Sichuan, China. Email: [邮箱待填]. ORCID: 0009-0001-0310-285X.
+Corresponding author: Liping Chen, MD — Division of Biliary Surgery, Department of General Surgery, West China Hospital, Sichuan University, Chengdu 610041, Sichuan, China. Email: chenliping@scu.edu.cn. Tel: +86-18980606339. ORCID: 0009-0001-0310-285X.

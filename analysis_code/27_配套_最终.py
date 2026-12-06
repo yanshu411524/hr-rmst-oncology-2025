@@ -93,7 +93,7 @@ para(doc, "* Corresponding author", size=10.5)
 
 para(doc, "", size=6)
 para(doc, "Corresponding author", bold=True, align="left", space_after=2)
-para(doc, "Liping Chen, MD — Division of Biliary Surgery, Department of General Surgery, West China Hospital, Sichuan University, No. 37 Guoxue Alley, Chengdu 610041, Sichuan, China; Research Center for Biliary Diseases, West China Hospital, Sichuan University, Chengdu 610041, Sichuan, China. Email: [请提供陈利平邮箱]. Tel: [请提供陈利平电话].", align="left")
+para(doc, "Liping Chen, MD — Division of Biliary Surgery, Department of General Surgery, West China Hospital, Sichuan University, No. 37 Guoxue Alley, Chengdu 610041, Sichuan, China; Research Center for Biliary Diseases, West China Hospital, Sichuan University, Chengdu 610041, Sichuan, China. Email: chenliping@scu.edu.cn. Tel: +86-18980606339.", align="left")
 
 para(doc, "", size=6)
 para(doc, "Running title: Hazard ratio versus restricted mean survival time in oncology trials", align="left")
