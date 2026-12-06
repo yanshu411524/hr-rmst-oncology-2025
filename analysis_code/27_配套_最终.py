@@ -47,19 +47,61 @@ def bullet(doc, text):
 
 # ---------------- Title page ----------------
 doc = new_doc()
-para(doc, "Title page", bold=True, size=12)
-para(doc, TITLE, bold=True, align="center", size=14, space_after=8)
-para(doc, "Authors", bold=True, align="left")
-para(doc, "Lei Feng, MD — Division of Biliary Surgery, Department of General Surgery, West China Hospital, Sichuan University, Chengdu 610041, Sichuan, China. ORCID: 0009-0005-0259-5807")
-para(doc, "Bei Li, MD — Division of Biliary Surgery, Department of General Surgery, West China Hospital, Sichuan University, Chengdu 610041, Sichuan, China; Research Center for Biliary Diseases, West China Hospital, Sichuan University, Chengdu 610041, Sichuan, China. ORCID: 0009-0004-7114-2994")
-para(doc, "Kui Yao, MD — Department of Gynecology and Obstetrics, West China Second University Hospital, Sichuan University, Chengdu 610041, Sichuan, China; Key Laboratory of Birth Defects and Related Diseases of Women and Children (Sichuan University), Ministry of Education, Chengdu 610041, Sichuan, China. ORCID: 0009-0008-3819-3633")
-para(doc, "Liping Chen, MD — Division of Biliary Surgery, Department of General Surgery, West China Hospital, Sichuan University, Chengdu 610041, Sichuan, China. ORCID: 0009-0001-0310-285X")
-para(doc, "Corresponding author: Lei Feng, MD. Division of Biliary Surgery, Department of General Surgery, West China Hospital, Sichuan University, No. 37 Guoxue Alley, Chengdu 610041, Sichuan, China. Email: fenglei@wchscu.cn. Tel: +86-18780240137.")
-para(doc, "Running title: Hazard ratio versus restricted mean survival time in oncology trials")
-para(doc, "Word count: main text 2,540 words; abstract 216 words. Figures: 5. Tables: 2. References: 16.")
-para(doc, "Keywords: hazard ratio; restricted mean survival time; meta-epidemiology; oncology; randomised controlled trials; immunotherapy")
-para(doc, "Pre-registration: Open Science Framework, https://osf.io/8vsqn/")
-para(doc, "Funding: none. Competing interests: none declared. Data availability: the trial-level dataset, search strings, and analysis code are available at GitHub (https://github.com/yanshu411524/hr-rmst-oncology-2025); the study protocol is publicly available at OSF (https://osf.io/8vsqn/).")
+
+def author_line(doc, name, marks, orcid, corresponding=False):
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    p.paragraph_format.line_spacing = 1.5
+    r = p.add_run(name)
+    r.font.name = "Times New Roman"; r.font.size = Pt(12)
+    if marks:
+        r2 = p.add_run(marks)
+        r2.font.name = "Times New Roman"; r2.font.size = Pt(12)
+        r2.font.superscript = True
+    if corresponding:
+        rc = p.add_run("*")
+        rc.font.name = "Times New Roman"; rc.font.size = Pt(12)
+        rc.font.superscript = True
+    if orcid:
+        ro = p.add_run("  ORCID: " + orcid)
+        ro.font.name = "Times New Roman"; ro.font.size = Pt(12)
+    return p
+
+para(doc, TITLE, bold=True, align="center", size=14, space_after=10)
+
+author_line(doc, "Lei Feng, MD", "1,2", "0009-0005-0259-5807")
+author_line(doc, "Bei Li, MD", "1,2", "0009-0004-7114-2994")
+author_line(doc, "Kui Yao, MD", "3,4", "0009-0008-3819-3633")
+author_line(doc, "Liping Chen, MD", "1,2", "0009-0001-0310-285X", corresponding=True)
+
+para(doc, "", size=6)
+for i, aff in enumerate([
+    "Division of Biliary Surgery, Department of General Surgery, West China Hospital, Sichuan University, Chengdu 610041, Sichuan, China",
+    "Research Center for Biliary Diseases, West China Hospital, Sichuan University, Chengdu 610041, Sichuan, China",
+    "Department of Gynecology and Obstetrics, West China Second University Hospital, Sichuan University, Chengdu 610041, Sichuan, China",
+    "Key Laboratory of Birth Defects and Related Diseases of Women and Children (Sichuan University), Ministry of Education, Chengdu 610041, Sichuan, China",
+], 1):
+    p = doc.add_paragraph()
+    p.paragraph_format.line_spacing = 1.5
+    p.paragraph_format.left_indent = Cm(0.75)
+    rn = p.add_run(f"{i} ")
+    rn.font.name = "Times New Roman"; rn.font.size = Pt(10.5)
+    rn.font.superscript = True
+    ra = p.add_run(aff)
+    ra.font.name = "Times New Roman"; ra.font.size = Pt(10.5)
+para(doc, "* Corresponding author", size=10.5)
+
+para(doc, "", size=6)
+para(doc, "Corresponding author", bold=True, align="left", space_after=2)
+para(doc, "Liping Chen, MD — Division of Biliary Surgery, Department of General Surgery, West China Hospital, Sichuan University, No. 37 Guoxue Alley, Chengdu 610041, Sichuan, China; Research Center for Biliary Diseases, West China Hospital, Sichuan University, Chengdu 610041, Sichuan, China. Email: [请提供陈利平邮箱]. Tel: [请提供陈利平电话].", align="left")
+
+para(doc, "", size=6)
+para(doc, "Running title: Hazard ratio versus restricted mean survival time in oncology trials", align="left")
+para(doc, "Word count: main text 2,540 words; abstract 216 words. Figures: 5. Tables: 2. References: 16.", align="left")
+para(doc, "Keywords: hazard ratio; restricted mean survival time; meta-epidemiology; oncology; randomised controlled trials; immunotherapy", align="left")
+para(doc, "Pre-registration: Open Science Framework, https://osf.io/8vsqn/", align="left")
+para(doc, "Funding: none. Competing interests: none declared.", align="left")
+para(doc, "Data availability: the trial-level dataset, search strings, and analysis code are available at GitHub (https://github.com/yanshu411524/hr-rmst-oncology-2025); the study protocol is publicly available at OSF (https://osf.io/8vsqn/).", align="left")
 doc.save(os.path.join(OUT, "Title page.docx"))
 print("saved title page")
 

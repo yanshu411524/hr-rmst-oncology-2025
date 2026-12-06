@@ -104,4 +104,4 @@ A language model provided limited technical assistance with data checking and co
 
 ## Contact
 
-Lei Feng, MD — Division of Biliary Surgery, Department of General Surgery, West China Hospital, Sichuan University, Chengdu 610041, Sichuan, China. Email: fenglei@wchscu.cn. ORCID: 0009-0005-0259-5807.
+Corresponding author: Liping Chen, MD — Division of Biliary Surgery, Department of General Surgery, West China Hospital, Sichuan University, Chengdu 610041, Sichuan, China. Email: [邮箱待填]. ORCID: 0009-0001-0310-285X.
